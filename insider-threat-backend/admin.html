@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>ExfilGuard – Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-card: rgba(17, 25, 40, 0.75);
+      --primary-blue: #007aff;
+      --electric-blue: #00d2ff;
+      --text-main: #e0e6ed;
+      --text-dim: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.125);
+      --glass-bg: rgba(17, 25, 40, 0.75);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(0, 122, 255, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 210, 255, 0.1) 0px, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin-top: 40px;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      width: 100%;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(0, 122, 255, 0.5));
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #fff, var(--electric-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sections */
+    #loginSection,
+    #mainSection {
+      width: 100%;
+      display: none;
+      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Login Card */
+    .login-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      border-radius: 24px;
+      max-width: 400px;
+      margin: 100px auto;
+      text-align: center;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .login-card h2 {
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      margin: 20px 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    input[type="password"]:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2);
+    }
+
+    button {
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    }
+
+    button:hover {
+      background: #006ae6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+    }
+
+    /* Main Section UI */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .hint-box {
+      background: rgba(0, 122, 255, 0.1);
+      border-left: 4px solid var(--primary-blue);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--text-dim);
+    }
+
+    .hint-box strong {
+      color: var(--electric-blue);
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+
+    th {
+      text-align: left;
+      color: var(--text-dim);
+      font-weight: 500;
+      padding: 12px 16px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    td {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    tr td:first-child {
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+
+    tr td:last-child {
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .file-hash {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 4px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+      display: inline-block;
+      max-width: 400px;
+    }
+
+    /* Badges */
+    .tag {
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-public {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .tag-internal {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .tag-confidential {
+      background: rgba(249, 115, 22, 0.15);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.2);
+    }
+
+    .tag-secret {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .tag-top-secret {
+      background: #fff;
+      color: #000;
+    }
+
+    .tag-untagged {
+      background: rgba(148, 163, 184, 0.15);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-small {
+      padding: 8px 16px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-section">
+        <img src="assets/ExfhilGuard Logo.png" alt="ExfilGuard Logo" class="logo-img"
+          style="filter: drop-shadow(0 0 10px rgba(0, 122, 255, 0.5)) brightness(1.2);"
+          onerror="this.src='https://img.icons8.com/isometric/512/shield.png'">
+        <span class="logo-text">ExfilGuard <small
+            style="font-size: 12px; font-weight: 300; vertical-align: middle; opacity: 0.6;">v2.1</small></span>
+      </div>
+      <button id="logoutBtn" style="display:none;" class="btn-small" onclick="logout()">Logout</button>
+    </header>
+
+    <div id="loginSection">
+      <div class="login-card">
+        <h2>Administrator Login</h2>
+        <div class="hint-box" style="border:none; margin:0; padding:10px;">Secure Access Portal</div>
+        <input type="password" id="adminPassword" placeholder="Admin Password" />
+        <button onclick="login()" style="width:100%;">Authenticate</button>
+        <div id="loginStatus" style="color:#f87171; font-size: 13px; margin-top: 15px;"></div>
+      </div>
+    </div>
+
+    <div id="mainSection">
+      <div class="card">
+        <div class="hint-box">
+          Files are identified by their <strong>unique SHA-256 hash</strong>. Renaming files will not bypass security.
+          Only files marked <strong>Public</strong> are permitted for upload on monitored domains.
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th width="30%">Filename / Hash</th>
+              <th width="15%">Classification</th>
+              <th width="10%">Seen</th>
+              <th width="20%">Last Detected</th>
+              <th width="25%">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="filesBody"></tbody>
+        </table>
+        <div id="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let token = localStorage.getItem("adminToken");
+    const classifications = ["Public", "Internal", "Confidential", "Secret", "Top Secret", "Untagged"];
+
+    async function login() {
+      const password = document.getElementById("adminPassword").value;
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (res.ok && data.token) {
+        token = data.token;
+        localStorage.setItem("adminToken", token);
+        document.getElementById("loginStatus").textContent = "";
+        showMainSection();
+      } else {
+        document.getElementById("loginStatus").textContent = "Authentication Failed";
+      }
+    }
+
+    function logout() {
+      token = null;
+      localStorage.removeItem("adminToken");
+      document.getElementById("mainSection").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+    }
+
+    async function fetchFiles() {
+      const res = await fetch("/api/admin/files", {
+        headers: { "Authorization": "Bearer " + token }
+      });
+      if (res.status === 401) {
+        logout();
+        throw new Error("Unauthorized");
+      }
+      if (!res.ok) throw new Error("Failed to load records");
+      const data = await res.json();
+      return data.files || [];
+    }
+
+    function renderFiles(files) {
+      const tbody = document.getElementById("filesBody");
+      tbody.innerHTML = "";
+      if (!files.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-dim);">No security events recorded.</td></tr>`;
+        return;
+      }
+
+      files.forEach((file) => {
+        const tr = document.createElement("tr");
+
+        const nameTd = document.createElement("td");
+        nameTd.innerHTML = `
+          <div class="file-name">${file.name || 'Unknown'}</div>
+          <div class="file-hash" title="${file.hash}">${file.hash}</div>
+        `;
+
+        const statusTd = document.createElement("td");
+        const tag = document.createElement("span");
+        tag.classList.add("tag");
+        const clsClass = "tag-" + (file.classification || "Untagged").toLowerCase().replace(" ", "-");
+        tag.classList.add(clsClass);
+        tag.textContent = file.classification || "Untagged";
+        statusTd.appendChild(tag);
+
+        const countTd = document.createElement("td");
+        countTd.innerHTML = `<span style="color:var(--electric-blue); font-weight:600;">${file.seenCount || 1}</span>`;
+
+        const lastSeenTd = document.createElement("td");
+        lastSeenTd.style.color = "var(--text-dim)";
+        lastSeenTd.textContent = file.lastSeenAt ? new Date(file.lastSeenAt).toLocaleString() : "Never";
+
+        const actionsTd = document.createElement("td");
+        actionsTd.style.display = "flex";
+        actionsTd.style.gap = "8px";
+
+        const select = document.createElement("select");
+        classifications.slice(0, 5).forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          if (file.classification === c) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        const updateBtn = document.createElement("button");
+        updateBtn.className = "btn-small";
+        updateBtn.style.padding = "6px 14px";
+        updateBtn.textContent = "Tag";
+        updateBtn.onclick = () => updateTag(file.hash, select.value, file.name);
+
+        actionsTd.appendChild(select);
+        actionsTd.appendChild(updateBtn);
+
+        tr.appendChild(nameTd);
+        tr.appendChild(statusTd);
+        tr.appendChild(countTd);
+        tr.appendChild(lastSeenTd);
+        tr.appendChild(actionsTd);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function updateTag(hash, classification, name) {
+      const res = await fetch(`/api/admin/files/${hash}/tag`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ classification, name })
+      });
+      const statusEl = document.getElementById("status");
+      if (res.status === 401) { logout(); return; }
+      if (!res.ok) {
+        statusEl.textContent = "Error updating security tag.";
+        statusEl.style.color = "#f87171";
+        return;
+      }
+      statusEl.textContent = `Security status updated.`;
+      statusEl.style.color = "var(--electric-blue)";
+      setTimeout(() => statusEl.textContent = "", 3000);
+      const files = await fetchFiles();
+      renderFiles(files);
+    }
+
+    async function showMainSection() {
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("mainSection").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "block";
+      try {
+        const files = await fetchFiles();
+        renderFiles(files);
+      } catch (e) {
+        if (e.message !== "Unauthorized") {
+          const statusEl = document.getElementById("status");
+          statusEl.textContent = "Data retrieval error: " + e.message;
+          statusEl.style.color = "#f87171";
+        }
+      }
+    }
+
+    function init() {
+      if (token) {
+        showMainSection();
+      } else {
+        document.getElementById("loginSection").style.display = "block";
+      }
+    }
+
+    init();
+  </script>
+</body>
+
+</html>

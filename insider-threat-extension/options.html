@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>ExfilGuard - Policy Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #05070a;
+      --card-bg: rgba(13, 17, 23, 0.8);
+      --primary-blue: #007aff;
+      --electric-blue: #00d2ff;
+      --text-main: #e6edf3;
+      --text-dim: #8b949e;
+      --border: rgba(48, 54, 61, 0.8);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(0, 122, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(0, 210, 255, 0.05) 0%, transparent 50%);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 30px;
+      background: linear-gradient(90deg, #fff, var(--electric-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--text-main);
+      font-size: 16px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary-blue);
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--primary-blue), var(--electric-blue));
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 122, 255, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    #status {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: var(--electric-blue);
+      min-height: 20px;
+    }
+
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .logo-header img {
+      height: 50px;
+      filter: drop-shadow(0 0 10px rgba(0, 122, 255, 0.4));
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="logo-header">
+      <img src="assets/ExfhilGuard Logo.png" alt="ExfilGuard Logo"
+        style="filter: drop-shadow(0 0 10px rgba(0, 122, 255, 0.5)) brightness(1.2) contrast(1.1);"
+        onerror="this.src='https://img.icons8.com/isometric/512/shield.png'">
+      <h2>Policy Settings</h2>
+    </div>
+
+    <div class="section">
+      <label class="checkbox-label">
+        <input type="checkbox" id="protectionEnabled" />
+        Protection Active
+      </label>
+      <div class="hint">
+        Require admin password (fixed as <code>root</code>) to disable.
+      </div>
+    </div>
+
+    <div class="section">
+      <label for="mode">Blocking Strategy</label>
+      <select id="mode">
+        <option value="block_non_allowed">
+          Allow Only Trusted Corporate Domains
+        </option>
+        <option value="block_list_only">
+          Block Configured Restricted Domains
+        </option>
+      </select>
+    </div>
+
+    <div class="section">
+      <label for="allowedDomains">Trusted Domains</label>
+      <textarea id="allowedDomains" rows="3" placeholder="e.g. yourcompany.com"></textarea>
+    </div>
+
+    <div class="section">
+      <label for="blockedDomains">Restricted Domains</label>
+      <textarea id="blockedDomains" rows="3" placeholder="e.g. web.whatsapp.com"></textarea>
+    </div>
+
+    <div class="section">
+      <label for="alertApiUrl">Security Backend Endpoint</label>
+      <input type="text" id="alertApiUrl" placeholder="http://localhost:4000/api/alert" />
+    </div>
+
+    <div class="section">
+      <label for="adminEmail">Security Admin Email</label>
+      <input type="email" id="adminEmail" placeholder="security@company.com" />
+    </div>
+
+    <button id="saveBtn">Update Policy</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>

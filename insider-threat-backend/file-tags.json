@@ -1,0 +1,76 @@
+{
+  "files": {
+    "ExfilGuard FYP Proposal.pdf": {
+      "name": "ExfilGuard FYP Proposal.pdf",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-02T13:41:45.945Z",
+      "seenCount": 2
+    },
+    "Malware code and discription.txt": {
+      "name": "Malware code and discription.txt",
+      "isConfidential": true,
+      "lastSeenAt": "2026-03-02T13:41:46.116Z",
+      "seenCount": 1
+    },
+    "Anas-Zeeshan-FlowCV-Resume.pdf": {
+      "name": "Anas-Zeeshan-FlowCV-Resume.pdf",
+      "isConfidential": true,
+      "lastSeenAt": "2026-03-03T04:35:44.743Z",
+      "seenCount": 1
+    },
+    "Screenshot 2026-02-11 185946.png": {
+      "name": "Screenshot 2026-02-11 185946.png",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-03T05:14:24.431Z",
+      "seenCount": 1
+    },
+    "Screenshot 2026-02-10 215455.png": {
+      "name": "Screenshot 2026-02-10 215455.png",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-03T06:15:20.192Z",
+      "seenCount": 3
+    },
+    "Geo ND Climate.pdf": {
+      "name": "Geo ND Climate.pdf",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-03T06:17:44.705Z",
+      "seenCount": 1
+    },
+    "ExfilGuard 2.0.zip": {
+      "name": "ExfilGuard 2.0.zip",
+      "isConfidential": true,
+      "lastSeenAt": "2026-03-03T07:00:32.233Z",
+      "seenCount": 1
+    },
+    "231250_PT_Lab_4.pdf": {
+      "name": "231250_PT_Lab_4.pdf",
+      "isConfidential": true,
+      "lastSeenAt": "2026-03-03T07:31:18.622Z",
+      "seenCount": 1
+    },
+    "231250_CTI_Lab_2.pdf": {
+      "name": "231250_CTI_Lab_2.pdf",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-04T03:17:38.977Z",
+      "seenCount": 1
+    },
+    "231250_DB_Lab_1_Home.docx": {
+      "name": "231250_DB_Lab_1_Home.docx",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-04T03:18:22.817Z",
+      "seenCount": 1
+    },
+    "231250_DB_Lab_1_Home.pdf": {
+      "name": "231250_DB_Lab_1_Home.pdf",
+      "isConfidential": false,
+      "lastSeenAt": "2026-03-04T03:18:22.817Z",
+      "seenCount": 1
+    },
+    "231250_DB_Lab_3_Home_Alter.pdf": {
+      "name": "231250_DB_Lab_3_Home_Alter.pdf",
+      "isConfidential": null,
+      "lastSeenAt": "2026-03-04T03:19:27.814Z",
+      "seenCount": 1
+    }
+  }
+}
